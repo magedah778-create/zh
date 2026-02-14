@@ -1,0 +1,1124 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>علومنا ناطقة | حالات المادة + الطقس والمناخ (أولى ابتدائي)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *{font-family:'Tajawal',sans-serif}
+    .glass{background:rgba(255,255,255,.86);backdrop-filter: blur(10px)}
+    .soft{box-shadow: 0 16px 45px rgba(0,0,0,.10)}
+    .btn{transition:.2s}
+    .btn:active{transform:scale(.98)}
+    .tap{user-select:none;-webkit-tap-highlight-color:transparent}
+    @media print{ .no-print{display:none!important} body{background:#fff!important} .glass{background:#fff!important;box-shadow:none!important} }
+    /* رسومات بسيطة (SVG) تظهر كصور */
+    .imgbox svg{width:100%;height:auto;display:block}
+  </style>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-sky-50 via-violet-50 to-rose-50 text-slate-900">
+  <!-- شريط علوي -->
+  <header class="px-4 py-6">
+    <div class="max-w-6xl mx-auto glass soft rounded-3xl p-5 md:p-7 border border-violet-100">
+      <div class="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-violet-600 text-white font-extrabold">علومنا ناطقة</span>
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-sky-100 text-sky-900 font-extrabold">أولى ابتدائي</span>
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 font-extrabold">تسجيل صوت + تغذية راجعة</span>
+          </div>
+          <h1 class="mt-3 text-2xl md:text-3xl font-extrabold text-slate-900">
+            درس حالات المادة + الطقس والمناخ (تعريفات + صور + أنشطة + شهادات)
+          </h1>
+          <p class="mt-2 text-slate-600">
+            الطالبة تشاهد التعريف في “صورة”، تسجّل بصوتها، تستمع له، وتحصل على تعزيز فوري.
+          </p>
+        </div>
+
+        <div class="no-print flex flex-wrap gap-2">
+          <button id="btnSave" class="btn px-4 py-2 rounded-xl bg-violet-600 text-white font-bold hover:bg-violet-700">حفظ</button>
+          <button id="btnExport" class="btn px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold hover:bg-emerald-700">تصدير تقرير</button>
+          <button id="btnReset" class="btn px-4 py-2 rounded-xl bg-white border border-slate-200 font-bold hover:bg-slate-50">تصفير</button>
+          <button onclick="window.print()" class="btn px-4 py-2 rounded-xl bg-slate-900 text-white font-bold hover:bg-black">طباعة</button>
+        </div>
+      </div>
+
+      <!-- بيانات المدرسة -->
+      <div class="mt-5 grid grid-cols-1 lg:grid-cols-3 gap-3">
+        <div class="rounded-2xl bg-white border border-slate-100 p-4">
+          <p class="text-sm text-slate-500 font-bold">المدرسة</p>
+          <p class="font-extrabold text-slate-900">ابتدائية ثلاثة وثمانون للطفل المبكر والروضة الملحقة لها</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-slate-100 p-4">
+          <p class="text-sm text-slate-500 font-bold">مدير المدرسة</p>
+          <p class="font-extrabold text-slate-900">أ. أمل عمر خلف الزايدي</p>
+        </div>
+        <div class="rounded-2xl bg-white border border-slate-100 p-4">
+          <p class="text-sm text-slate-500 font-bold">إعداد التصميم</p>
+          <p class="font-extrabold text-slate-900">ماجدة الزهراني</p>
+        </div>
+      </div>
+
+      <!-- بيانات الطالبة -->
+      <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div class="rounded-2xl bg-white border border-slate-100 p-4">
+          <label class="text-sm font-bold text-slate-700">اسم الطالبة</label>
+          <input id="studentName" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-300" placeholder="اكتبي الاسم هنا">
+        </div>
+        <div class="rounded-2xl bg-white border border-slate-100 p-4">
+          <label class="text-sm font-bold text-slate-700">الشعبة</label>
+          <input id="studentClass" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-300" placeholder="مثال: 1/أ">
+        </div>
+        <div class="rounded-2xl bg-white border border-slate-100 p-4">
+          <label class="text-sm font-bold text-slate-700">التاريخ</label>
+          <input id="dateISO" type="date" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-300">
+          <p class="mt-2 text-xs text-slate-500">يتم حفظ الإنجاز تلقائيًا في الجهاز.</p>
+        </div>
+      </div>
+
+      <!-- لوحة التقدم -->
+      <div class="mt-5 grid grid-cols-1 lg:grid-cols-3 gap-3">
+        <div class="rounded-2xl bg-white border border-slate-100 p-4">
+          <div class="flex items-center justify-between">
+            <p class="font-extrabold text-slate-900">التقدم</p>
+            <span id="progressPct" class="font-black text-violet-700">0%</span>
+          </div>
+          <div class="w-full bg-slate-100 rounded-full h-3 mt-3 overflow-hidden">
+            <div id="progressBar" class="h-3 rounded-full bg-violet-600 w-0 transition-all"></div>
+          </div>
+          <div class="flex items-center justify-between mt-2 text-xs text-slate-600">
+            <span>النجوم</span>
+            <span><b id="stars">0</b> ⭐</span>
+          </div>
+        </div>
+
+        <div class="rounded-2xl bg-white border border-slate-100 p-4">
+          <p class="font-extrabold text-slate-900">شارات التحفيز</p>
+          <div class="mt-3 grid grid-cols-3 gap-2 text-center">
+            <div class="rounded-2xl p-3 bg-amber-50 border border-amber-100">
+              <div class="text-2xl">🏅</div>
+              <div class="text-xs font-bold text-slate-700">قارئة مميزة</div>
+              <div id="badgeReader" class="text-lg font-black text-amber-700">0</div>
+            </div>
+            <div class="rounded-2xl p-3 bg-emerald-50 border border-emerald-100">
+              <div class="text-2xl">🎤</div>
+              <div class="text-xs font-bold text-slate-700">صوت جميل</div>
+              <div id="badgeVoice" class="text-lg font-black text-emerald-700">0</div>
+            </div>
+            <div class="rounded-2xl p-3 bg-violet-50 border border-violet-100">
+              <div class="text-2xl">🧠</div>
+              <div class="text-xs font-bold text-slate-700">تفكير علمي</div>
+              <div id="badgeThink" class="text-lg font-black text-violet-700">0</div>
+            </div>
+          </div>
+          <p id="motivationText" class="mt-3 text-sm font-semibold text-slate-700"></p>
+        </div>
+
+        <div class="rounded-2xl bg-white border border-slate-100 p-4">
+          <p class="font-extrabold text-slate-900">رسالة فورية للطالبة</p>
+          <div class="mt-3 rounded-2xl bg-violet-50 border border-violet-100 p-4">
+            <p id="instantMsg" class="text-slate-800 font-bold">ابدئي بالنشاط الأول 🌟</p>
+            <p class="mt-2 text-sm text-slate-600">نصيحة: اضغطي “سجلي صوتي” ثم “استمعي لصوتي”.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="px-4 pb-10">
+    <div class="max-w-6xl mx-auto space-y-6">
+
+      <!-- تبويبات -->
+      <section class="glass soft rounded-3xl p-5 md:p-7 border border-violet-100">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <h2 class="text-xl md:text-2xl font-extrabold text-slate-900">الأنشطة (تعريفات على شكل صور + تسجيل صوت)</h2>
+          <div class="no-print flex flex-wrap gap-2">
+            <button data-tab="matter" class="tab btn px-4 py-2 rounded-xl bg-violet-600 text-white font-bold">حالات المادة</button>
+            <button data-tab="weather" class="tab btn px-4 py-2 rounded-xl bg-white border border-slate-200 font-bold hover:bg-slate-50">الطقس والمناخ</button>
+            <button data-tab="parent" class="tab btn px-4 py-2 rounded-xl bg-white border border-slate-200 font-bold hover:bg-slate-50">ملاحظات ولي الأمر</button>
+            <button data-tab="cert" class="tab btn px-4 py-2 rounded-xl bg-white border border-slate-200 font-bold hover:bg-slate-50">الشهادة</button>
+          </div>
+        </div>
+
+        <!-- تبويب: حالات المادة -->
+        <div id="tab-matter" class="tabPanel mt-5">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+            <!-- بطاقة: صلب -->
+            <div class="rounded-3xl bg-white border border-slate-100 p-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-extrabold text-slate-900 text-lg">المادة الصلبة</h3>
+                <span class="inline-flex px-3 py-1 rounded-full bg-sky-100 text-sky-900 font-bold text-sm">تعريف</span>
+              </div>
+
+              <div class="mt-3 rounded-2xl border border-slate-100 overflow-hidden imgbox">
+                <!-- "صورة" على شكل SVG -->
+                <svg viewBox="0 0 480 320" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+                      <stop offset="0" stop-color="#dbeafe"/>
+                      <stop offset="1" stop-color="#ede9fe"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="480" height="320" fill="url(#g1)"/>
+                  <rect x="80" y="85" width="140" height="140" rx="22" fill="#fff" opacity=".95"/>
+                  <rect x="250" y="95" width="150" height="120" rx="22" fill="#fff" opacity=".95"/>
+                  <circle cx="150" cy="155" r="38" fill="#60a5fa" opacity=".9"/>
+                  <rect x="278" y="122" width="95" height="18" rx="9" fill="#a78bfa"/>
+                  <rect x="278" y="152" width="120" height="18" rx="9" fill="#60a5fa" opacity=".85"/>
+                  <rect x="278" y="182" width="80" height="18" rx="9" fill="#34d399" opacity=".85"/>
+                  <text x="240" y="55" text-anchor="middle" font-size="26" font-weight="800" fill="#111827">المادة الصلبة</text>
+                  <text x="240" y="275" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">شكل ثابت • حجم ثابت • لا تأخذ شكل الوعاء</text>
+                </svg>
+              </div>
+
+              <p class="mt-3 text-slate-700">
+                <b>التعريف:</b> مادة لها <b>شكل ثابت</b> و<b>حجم ثابت</b> مثل: الحجر، القلم، المكعب.
+              </p>
+
+              <div class="mt-3 rounded-2xl bg-slate-50 border border-slate-100 p-3">
+                <p class="font-extrabold text-slate-900">مهمتك الصوتية 🎤</p>
+                <p class="text-sm text-slate-600 mt-1">اقرئي التعريف بصوتك ثم استمعي له.</p>
+
+                <div class="no-print mt-3 flex flex-wrap gap-2">
+                  <button class="rec btn px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold hover:bg-emerald-700" data-key="solid">سجّلي صوتي</button>
+                  <button class="stop btn px-4 py-2 rounded-xl bg-rose-600 text-white font-bold hover:bg-rose-700" data-key="solid">إيقاف</button>
+                  <button class="play btn px-4 py-2 rounded-xl bg-slate-900 text-white font-bold hover:bg-black" data-key="solid">استمعي لصوتي</button>
+                </div>
+                <audio class="mt-3 w-full" controls data-audio="solid" style="display:none"></audio>
+
+                <div class="mt-3 flex items-center justify-between">
+                  <span class="text-sm font-bold text-slate-700">✅ أنهيتُ التسجيل</span>
+                  <input type="checkbox" class="h-5 w-5 accent-violet-600 done" data-done="solid">
+                </div>
+              </div>
+            </div>
+
+            <!-- بطاقة: سائل -->
+            <div class="rounded-3xl bg-white border border-slate-100 p-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-extrabold text-slate-900 text-lg">المادة السائلة</h3>
+                <span class="inline-flex px-3 py-1 rounded-full bg-violet-100 text-violet-900 font-bold text-sm">تعريف</span>
+              </div>
+
+              <div class="mt-3 rounded-2xl border border-slate-100 overflow-hidden imgbox">
+                <svg viewBox="0 0 480 320" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="g2" x1="0" x2="1" y1="0" y2="1">
+                      <stop offset="0" stop-color="#cffafe"/>
+                      <stop offset="1" stop-color="#ede9fe"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="480" height="320" fill="url(#g2)"/>
+                  <rect x="155" y="70" width="170" height="200" rx="28" fill="#fff" opacity=".96"/>
+                  <path d="M175 205 C200 230, 280 230, 305 205 L305 240 C280 265,200 265,175 240 Z" fill="#60a5fa" opacity=".9"/>
+                  <text x="240" y="55" text-anchor="middle" font-size="26" font-weight="800" fill="#111827">المادة السائلة</text>
+                  <text x="240" y="285" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">حجم ثابت • تأخذ شكل الوعاء</text>
+                </svg>
+              </div>
+
+              <p class="mt-3 text-slate-700">
+                <b>التعريف:</b> مادة لها <b>حجم ثابت</b> لكنها <b>تأخذ شكل الوعاء</b> مثل: الماء، العصير.
+              </p>
+
+              <div class="mt-3 rounded-2xl bg-slate-50 border border-slate-100 p-3">
+                <p class="font-extrabold text-slate-900">مهمتك الصوتية 🎤</p>
+                <p class="text-sm text-slate-600 mt-1">اقرئي التعريف بصوتك ثم استمعي له.</p>
+
+                <div class="no-print mt-3 flex flex-wrap gap-2">
+                  <button class="rec btn px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold hover:bg-emerald-700" data-key="liquid">سجّلي صوتي</button>
+                  <button class="stop btn px-4 py-2 rounded-xl bg-rose-600 text-white font-bold hover:bg-rose-700" data-key="liquid">إيقاف</button>
+                  <button class="play btn px-4 py-2 rounded-xl bg-slate-900 text-white font-bold hover:bg-black" data-key="liquid">استمعي لصوتي</button>
+                </div>
+                <audio class="mt-3 w-full" controls data-audio="liquid" style="display:none"></audio>
+
+                <div class="mt-3 flex items-center justify-between">
+                  <span class="text-sm font-bold text-slate-700">✅ أنهيتُ التسجيل</span>
+                  <input type="checkbox" class="h-5 w-5 accent-violet-600 done" data-done="liquid">
+                </div>
+              </div>
+            </div>
+
+            <!-- بطاقة: غاز -->
+            <div class="rounded-3xl bg-white border border-slate-100 p-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-extrabold text-slate-900 text-lg">المادة الغازية</h3>
+                <span class="inline-flex px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 font-bold text-sm">تعريف</span>
+              </div>
+
+              <div class="mt-3 rounded-2xl border border-slate-100 overflow-hidden imgbox">
+                <svg viewBox="0 0 480 320" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="g3" x1="0" x2="1" y1="0" y2="1">
+                      <stop offset="0" stop-color="#ede9fe"/>
+                      <stop offset="1" stop-color="#dcfce7"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="480" height="320" fill="url(#g3)"/>
+                  <circle cx="140" cy="150" r="34" fill="#a78bfa" opacity=".7"/>
+                  <circle cx="210" cy="120" r="24" fill="#60a5fa" opacity=".65"/>
+                  <circle cx="250" cy="190" r="28" fill="#34d399" opacity=".65"/>
+                  <circle cx="320" cy="150" r="40" fill="#60a5fa" opacity=".45"/>
+                  <text x="240" y="55" text-anchor="middle" font-size="26" font-weight="800" fill="#111827">المادة الغازية</text>
+                  <text x="240" y="285" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">لا شكل ثابت • لا حجم ثابت • تملأ المكان</text>
+                </svg>
+              </div>
+
+              <p class="mt-3 text-slate-700">
+                <b>التعريف:</b> مادة <b>لا شكل ثابت</b> ولا <b>حجم ثابت</b> وتملأ المكان مثل: الهواء.
+              </p>
+
+              <div class="mt-3 rounded-2xl bg-slate-50 border border-slate-100 p-3">
+                <p class="font-extrabold text-slate-900">مهمتك الصوتية 🎤</p>
+                <p class="text-sm text-slate-600 mt-1">اقرئي التعريف بصوتك ثم استمعي له.</p>
+
+                <div class="no-print mt-3 flex flex-wrap gap-2">
+                  <button class="rec btn px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold hover:bg-emerald-700" data-key="gas">سجّلي صوتي</button>
+                  <button class="stop btn px-4 py-2 rounded-xl bg-rose-600 text-white font-bold hover:bg-rose-700" data-key="gas">إيقاف</button>
+                  <button class="play btn px-4 py-2 rounded-xl bg-slate-900 text-white font-bold hover:bg-black" data-key="gas">استمعي لصوتي</button>
+                </div>
+                <audio class="mt-3 w-full" controls data-audio="gas" style="display:none"></audio>
+
+                <div class="mt-3 flex items-center justify-between">
+                  <span class="text-sm font-bold text-slate-700">✅ أنهيتُ التسجيل</span>
+                  <input type="checkbox" class="h-5 w-5 accent-violet-600 done" data-done="gas">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- تدريبات -->
+          <div class="mt-5 grid grid-cols-1 lg:grid-cols-2 gap-3">
+            <div class="rounded-3xl bg-white border border-slate-100 p-4">
+              <h3 class="font-extrabold text-slate-900 text-lg">تدريب 1: اختاري الإجابة الصحيحة ✅</h3>
+              <div class="mt-3 space-y-3" id="quizMatter"></div>
+              <div class="no-print mt-3 flex flex-wrap gap-2">
+                <button id="btnCheckMatter" class="btn px-4 py-2 rounded-xl bg-violet-600 text-white font-bold hover:bg-violet-700">تحقق</button>
+                <button id="btnResetMatter" class="btn px-4 py-2 rounded-xl bg-white border border-slate-200 font-bold hover:bg-slate-50">إعادة</button>
+              </div>
+              <p id="matterFeedback" class="mt-3 font-bold"></p>
+            </div>
+
+            <div class="rounded-3xl bg-white border border-slate-100 p-4">
+              <h3 class="font-extrabold text-slate-900 text-lg">تدريب 2: رتّبي الكلمات 👇</h3>
+              <p class="text-slate-600 mt-1">اسحبي الكلمات لتكوين جملة صحيحة (على الجوال: اضغطي مطولاً ثم اسحبي).</p>
+
+              <div class="mt-3 rounded-2xl bg-slate-50 border border-slate-100 p-3">
+                <p class="font-extrabold text-slate-900">الجملة:</p>
+                <div id="sentenceTarget" class="mt-2 min-h-14 flex flex-wrap gap-2"></div>
+              </div>
+
+              <div class="mt-3 rounded-2xl bg-white border border-slate-100 p-3">
+                <p class="font-extrabold text-slate-900">الكلمات:</p>
+                <div id="sentencePool" class="mt-2 flex flex-wrap gap-2"></div>
+              </div>
+
+              <div class="no-print mt-3 flex flex-wrap gap-2">
+                <button id="btnCheckSentence" class="btn px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold hover:bg-emerald-700">تحقق</button>
+                <button id="btnResetSentence" class="btn px-4 py-2 rounded-xl bg-white border border-slate-200 font-bold hover:bg-slate-50">إعادة</button>
+              </div>
+              <p id="sentenceFeedback" class="mt-3 font-bold"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- تبويب: الطقس والمناخ -->
+        <div id="tab-weather" class="tabPanel mt-5 hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+            <!-- الطقس -->
+            <div class="rounded-3xl bg-white border border-slate-100 p-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-extrabold text-slate-900 text-lg">الطقس</h3>
+                <span class="inline-flex px-3 py-1 rounded-full bg-sky-100 text-sky-900 font-bold text-sm">تعريف</span>
+              </div>
+
+              <div class="mt-3 rounded-2xl border border-slate-100 overflow-hidden imgbox">
+                <svg viewBox="0 0 480 320" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="gw1" x1="0" x2="1" y1="0" y2="1">
+                      <stop offset="0" stop-color="#bae6fd"/>
+                      <stop offset="1" stop-color="#ede9fe"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="480" height="320" fill="url(#gw1)"/>
+                  <circle cx="150" cy="130" r="55" fill="#fde68a"/>
+                  <path d="M250 190c0-30 25-55 55-55 20 0 38 10 48 25 6-2 12-3 19-3 27 0 48 21 48 48s-21 48-48 48H280c-17 0-30-13-30-30z" fill="#fff" opacity=".95"/>
+                  <text x="240" y="55" text-anchor="middle" font-size="26" font-weight="800" fill="#111827">الطقس</text>
+                  <text x="240" y="285" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">حالة الجو اليوم: حرارة • برودة • رياح • مطر</text>
+                </svg>
+              </div>
+
+              <p class="mt-3 text-slate-700"><b>التعريف:</b> حالة الجو <b>اليوم</b> مثل: حار، بارد، ممطر، عاصف.</p>
+
+              <div class="mt-3 rounded-2xl bg-slate-50 border border-slate-100 p-3">
+                <p class="font-extrabold text-slate-900">مهمتك الصوتية 🎤</p>
+                <p class="text-sm text-slate-600 mt-1">اقرئي التعريف ثم استمعي لصوتك.</p>
+                <div class="no-print mt-3 flex flex-wrap gap-2">
+                  <button class="rec btn px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold hover:bg-emerald-700" data-key="weatherDef">سجّلي صوتي</button>
+                  <button class="stop btn px-4 py-2 rounded-xl bg-rose-600 text-white font-bold hover:bg-rose-700" data-key="weatherDef">إيقاف</button>
+                  <button class="play btn px-4 py-2 rounded-xl bg-slate-900 text-white font-bold hover:bg-black" data-key="weatherDef">استمعي لصوتي</button>
+                </div>
+                <audio class="mt-3 w-full" controls data-audio="weatherDef" style="display:none"></audio>
+                <div class="mt-3 flex items-center justify-between">
+                  <span class="text-sm font-bold text-slate-700">✅ أنهيتُ التسجيل</span>
+                  <input type="checkbox" class="h-5 w-5 accent-violet-600 done" data-done="weatherDef">
+                </div>
+              </div>
+            </div>
+
+            <!-- المناخ -->
+            <div class="rounded-3xl bg-white border border-slate-100 p-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-extrabold text-slate-900 text-lg">المناخ</h3>
+                <span class="inline-flex px-3 py-1 rounded-full bg-violet-100 text-violet-900 font-bold text-sm">تعريف</span>
+              </div>
+
+              <div class="mt-3 rounded-2xl border border-slate-100 overflow-hidden imgbox">
+                <svg viewBox="0 0 480 320" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="gw2" x1="0" x2="1" y1="0" y2="1">
+                      <stop offset="0" stop-color="#ede9fe"/>
+                      <stop offset="1" stop-color="#bbf7d0"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="480" height="320" fill="url(#gw2)"/>
+                  <rect x="80" y="95" width="320" height="150" rx="30" fill="#fff" opacity=".96"/>
+                  <text x="240" y="55" text-anchor="middle" font-size="26" font-weight="800" fill="#111827">المناخ</text>
+                  <text x="240" y="150" text-anchor="middle" font-size="20" font-weight="800" fill="#111827">طويل المدى</text>
+                  <text x="240" y="185" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">كيف يكون الجو غالبًا؟</text>
+                  <text x="240" y="285" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">مثل: أغلب الأيام حارة/باردة خلال السنة</text>
+                </svg>
+              </div>
+
+              <p class="mt-3 text-slate-700"><b>التعريف:</b> وصف حالة الجو في مكان ما خلال <b>وقت طويل</b> (أشهر/سنوات).</p>
+
+              <div class="mt-3 rounded-2xl bg-slate-50 border border-slate-100 p-3">
+                <p class="font-extrabold text-slate-900">مهمتك الصوتية 🎤</p>
+                <p class="text-sm text-slate-600 mt-1">اقرئي التعريف ثم استمعي لصوتك.</p>
+                <div class="no-print mt-3 flex flex-wrap gap-2">
+                  <button class="rec btn px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold hover:bg-emerald-700" data-key="climateDef">سجّلي صوتي</button>
+                  <button class="stop btn px-4 py-2 rounded-xl bg-rose-600 text-white font-bold hover:bg-rose-700" data-key="climateDef">إيقاف</button>
+                  <button class="play btn px-4 py-2 rounded-xl bg-slate-900 text-white font-bold hover:bg-black" data-key="climateDef">استمعي لصوتي</button>
+                </div>
+                <audio class="mt-3 w-full" controls data-audio="climateDef" style="display:none"></audio>
+                <div class="mt-3 flex items-center justify-between">
+                  <span class="text-sm font-bold text-slate-700">✅ أنهيتُ التسجيل</span>
+                  <input type="checkbox" class="h-5 w-5 accent-violet-600 done" data-done="climateDef">
+                </div>
+              </div>
+            </div>
+
+            <!-- عوامل الطقس -->
+            <div class="rounded-3xl bg-white border border-slate-100 p-4">
+              <div class="flex items-center justify-between">
+                <h3 class="font-extrabold text-slate-900 text-lg">عوامل الطقس</h3>
+                <span class="inline-flex px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 font-bold text-sm">مفاهيم</span>
+              </div>
+
+              <div class="mt-3 rounded-2xl border border-slate-100 overflow-hidden imgbox">
+                <svg viewBox="0 0 480 320" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="gw3" x1="0" x2="1" y1="0" y2="1">
+                      <stop offset="0" stop-color="#cffafe"/>
+                      <stop offset="1" stop-color="#ede9fe"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="480" height="320" fill="url(#gw3)"/>
+                  <rect x="70" y="80" width="340" height="170" rx="28" fill="#fff" opacity=".96"/>
+                  <text x="240" y="55" text-anchor="middle" font-size="26" font-weight="800" fill="#111827">عوامل الطقس</text>
+                  <text x="240" y="125" text-anchor="middle" font-size="18" font-weight="800" fill="#111827">درجة الحرارة • الرياح</text>
+                  <text x="240" y="160" text-anchor="middle" font-size="18" font-weight="800" fill="#111827">الغبار • المطر</text>
+                  <text x="240" y="195" text-anchor="middle" font-size="18" font-weight="800" fill="#111827">السحب</text>
+                  <text x="240" y="285" text-anchor="middle" font-size="18" font-weight="700" fill="#334155">نلاحظها ونصفها بكلمات بسيطة</text>
+                </svg>
+              </div>
+
+              <p class="mt-3 text-slate-700">
+                <b>تذكّري:</b> عندما أقول “اليوم” فهذا <b>طقس</b>، وعندما أقول “غالبًا خلال السنة” فهذا <b>مناخ</b>.
+              </p>
+
+              <!-- تدريب بسيط -->
+              <div class="mt-3 rounded-2xl bg-slate-50 border border-slate-100 p-3">
+                <p class="font-extrabold text-slate-900">تدريب: طقس أم مناخ؟</p>
+                <div class="mt-2 space-y-2" id="quizWeather"></div>
+                <div class="no-print mt-3 flex flex-wrap gap-2">
+                  <button id="btnCheckWeather" class="btn px-4 py-2 rounded-xl bg-violet-600 text-white font-bold hover:bg-violet-700">تحقق</button>
+                  <button id="btnResetWeather" class="btn px-4 py-2 rounded-xl bg-white border border-slate-200 font-bold hover:bg-slate-50">إعادة</button>
+                </div>
+                <p id="weatherFeedback" class="mt-3 font-bold"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- تبويب: ولي الأمر -->
+        <div id="tab-parent" class="tabPanel mt-5 hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+            <div class="rounded-3xl bg-white border border-slate-100 p-5">
+              <h3 class="text-lg font-extrabold text-slate-900">ملاحظات ولي الأمر 🌿</h3>
+              <p class="text-slate-600 mt-1">نص جاهز وسهل — يمكن نسخه وإرساله.</p>
+
+              <div class="mt-4 rounded-2xl bg-emerald-50 border border-emerald-100 p-4">
+                <p class="font-extrabold text-emerald-900">اقتراح متابعة منزلية (3 دقائق يوميًا)</p>
+                <ul class="mt-2 text-slate-700 space-y-1">
+                  <li>✅ اسأليها: ما الفرق بين الطقس والمناخ؟ (جملة واحدة)</li>
+                  <li>✅ اختاري 3 أشياء في البيت: صلب/سائل/غاز</li>
+                  <li>✅ استمعي لتسجيلها وشجّعيها بكلمة لطيفة</li>
+                </ul>
+              </div>
+
+              <div class="mt-4">
+                <label class="font-bold text-slate-700">ملاحظة خاصة لولي الأمر</label>
+                <textarea id="parentNote" class="mt-2 w-full min-h-40 px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-violet-300"
+                  placeholder="اكتبي ملاحظة (تشجيع/ملاحظة/متابعة...)"></textarea>
+                <p class="text-xs text-slate-500 mt-2">يتم حفظها مع التقرير.</p>
+              </div>
+            </div>
+
+            <div class="rounded-3xl bg-white border border-slate-100 p-5">
+              <h3 class="text-lg font-extrabold text-slate-900">ملخص إنجاز الطالبة</h3>
+              <div class="mt-3 rounded-2xl bg-slate-50 border border-slate-100 p-4">
+                <p class="text-slate-700">التسجيلات المكتملة: <b id="doneCount">0</b> / <b>5</b></p>
+                <p class="text-slate-700 mt-1">الاختبارات: <b id="quizScore">0</b> نقطة</p>
+                <p class="text-slate-700 mt-1">نجوم التحفيز: <b id="stars2">0</b> ⭐</p>
+                <p class="text-slate-700 mt-3 font-bold" id="parentSummary"></p>
+              </div>
+
+              <div class="mt-4 rounded-2xl bg-violet-50 border border-violet-100 p-4">
+                <p class="font-extrabold text-violet-900">نصيحة سهلة</p>
+                <p class="text-slate-700 mt-1">يفضل تكرار التسجيل مرتين: مرة للقراءة، ومرة للوضوح.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- تبويب: الشهادة -->
+        <div id="tab-cert" class="tabPanel mt-5 hidden">
+          <div class="rounded-3xl bg-white border border-slate-100 p-6">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+              <div>
+                <h3 class="text-xl md:text-2xl font-extrabold text-slate-900">شهادة علومنا ناطقة 🏆</h3>
+                <p class="text-slate-600 mt-1">تُفتح عند اكتمال الحد الأدنى من المهام.</p>
+              </div>
+              <div class="no-print flex flex-wrap gap-2">
+                <button id="btnOpenCert" class="btn px-4 py-2 rounded-xl bg-violet-600 text-white font-bold hover:bg-violet-700">عرض الشهادة</button>
+                <button id="btnDownloadCert" class="btn px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold hover:bg-emerald-700">تنزيل الشهادة (PNG)</button>
+              </div>
+            </div>
+
+            <div id="certLock" class="mt-4 rounded-2xl bg-amber-50 border border-amber-100 p-4">
+              <p class="font-extrabold text-amber-900">🔒 الشهادة مقفلة حاليًا</p>
+              <p class="text-slate-700 mt-1">للفتح: أكملي <b>3 تسجيلات</b> + احصلي على <b>3 نجوم</b>.</p>
+            </div>
+
+            <div id="certArea" class="mt-5 hidden">
+              <div class="rounded-3xl border border-violet-200 overflow-hidden">
+                <!-- الشهادة (SVG) -->
+                <svg id="certSVG" viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="cg" x1="0" x2="1" y1="0" y2="1">
+                      <stop offset="0" stop-color="#ede9fe"/>
+                      <stop offset="1" stop-color="#cffafe"/>
+                    </linearGradient>
+                    <linearGradient id="cg2" x1="0" x2="1" y1="1" y2="0">
+                      <stop offset="0" stop-color="#a78bfa"/>
+                      <stop offset="1" stop-color="#60a5fa"/>
+                    </linearGradient>
+                  </defs>
+
+                  <rect width="1200" height="800" fill="url(#cg)"/>
+                  <rect x="70" y="70" width="1060" height="660" rx="40" fill="#fff" opacity=".93"/>
+                  <rect x="90" y="90" width="1020" height="620" rx="34" fill="none" stroke="url(#cg2)" stroke-width="10"/>
+
+                  <text x="600" y="180" text-anchor="middle" font-size="58" font-weight="900" fill="#111827">شهادة تميّز</text>
+                  <text x="600" y="235" text-anchor="middle" font-size="34" font-weight="800" fill="#4c1d95">علومنا ناطقة</text>
+
+                  <text x="600" y="330" text-anchor="middle" font-size="30" font-weight="700" fill="#334155">تُمنح للطالبة:</text>
+                  <text id="certName" x="600" y="395" text-anchor="middle" font-size="56" font-weight="900" fill="#111827">—</text>
+
+                  <text x="600" y="470" text-anchor="middle" font-size="28" font-weight="700" fill="#334155">
+                    لإتقانها قراءة التعريفات العلمية وتسجيل صوتها بإتقان
+                  </text>
+
+                  <text x="600" y="560" text-anchor="middle" font-size="26" font-weight="800" fill="#4c1d95">
+                    درس حالات المادة + الطقس والمناخ (أولى ابتدائي)
+                  </text>
+
+                  <text id="certDate" x="600" y="615" text-anchor="middle" font-size="22" font-weight="700" fill="#475569">التاريخ: —</text>
+
+                  <text x="165" y="700" text-anchor="start" font-size="20" font-weight="800" fill="#111827">مدير المدرسة: أ. أمل عمر خلف الزايدي</text>
+                  <text x="1035" y="700" text-anchor="end" font-size="20" font-weight="800" fill="#111827">إعداد التصميم: ماجدة الزهراني</text>
+
+                  <!-- وسام -->
+                  <circle cx="600" cy="120" r="38" fill="#fde68a"/>
+                  <path d="M600 145 L585 170 L600 162 L615 170 Z" fill="#f59e0b"/>
+                </svg>
+              </div>
+
+              <p class="mt-3 text-sm text-slate-600">يمكنك طباعة الشهادة أو تنزيلها كصورة PNG.</p>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- تذكير -->
+      <section class="glass soft rounded-3xl p-5 md:p-7 border border-violet-100">
+        <h3 class="text-xl font-extrabold text-slate-900">تغذية راجعة صوتية (اختياري)</h3>
+        <p class="text-slate-600 mt-1">يمكن للطالبة الاستماع لصوتها، ثم تسجيل مرة أخرى لتحسين الوضوح.</p>
+        <div class="mt-3 rounded-2xl bg-white border border-slate-100 p-4">
+          <p class="font-bold text-slate-800">مقياس بسيط:</p>
+          <ul class="mt-2 text-slate-700 space-y-1">
+            <li>1) هل صوتي واضح؟ ✅</li>
+            <li>2) هل قلتُ التعريف كاملًا؟ ✅</li>
+            <li>3) هل نطقي صحيح؟ ✅</li>
+          </ul>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+<script>
+(() => {
+  const KEY = "sci_speaking_grade1_v1";
+
+  const $ = (id) => document.getElementById(id);
+  const toast = (msg) => {
+    const t = document.createElement("div");
+    t.className = "no-print fixed bottom-4 right-4 z-50 px-4 py-3 rounded-2xl bg-slate-900 text-white font-bold shadow-xl";
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(()=>t.remove(), 1400);
+  };
+
+  // حالة التطبيق
+  const state = {
+    studentName: "",
+    studentClass: "",
+    dateISO: "",
+    parentNote: "",
+    // إنجازات
+    done: {
+      solid:false, liquid:false, gas:false, weatherDef:false, climateDef:false
+    },
+    quiz: {
+      matter: {},   // qid -> choice
+      weather: {}   // qid -> choice
+    },
+    scores: {
+      quizScore: 0,
+      stars: 0,
+      badges: { reader:0, voice:0, think:0 }
+    }
+  };
+
+  // تهيئة تاريخ اليوم
+  function todayISO(){
+    const d = new Date();
+    const off = d.getTimezoneOffset();
+    const local = new Date(d.getTime() - off*60000);
+    return local.toISOString().slice(0,10);
+  }
+
+  // تحميل/حفظ
+  function load(){
+    const raw = localStorage.getItem(KEY);
+    if(!raw) return;
+    try {
+      const parsed = JSON.parse(raw);
+      Object.assign(state, parsed);
+    } catch(e){}
+  }
+  function save(silent=false){
+    state.studentName = $("studentName").value.trim();
+    state.studentClass = $("studentClass").value.trim();
+    state.dateISO = $("dateISO").value;
+    state.parentNote = $("parentNote").value;
+
+    localStorage.setItem(KEY, JSON.stringify(state));
+    if(!silent) toast("تم الحفظ ✅");
+    refreshUI();
+  }
+  function resetAll(){
+    localStorage.removeItem(KEY);
+    location.reload();
+  }
+
+  // تبويبات
+  function setTab(tab){
+    document.querySelectorAll(".tabPanel").forEach(p=>p.classList.add("hidden"));
+    $("tab-"+tab).classList.remove("hidden");
+
+    document.querySelectorAll(".tab").forEach(b=>{
+      b.classList.remove("bg-violet-600","text-white");
+      b.classList.add("bg-white","border","border-slate-200");
+    });
+    const btn = document.querySelector(`.tab[data-tab="${tab}"]`);
+    btn.classList.add("bg-violet-600","text-white");
+    btn.classList.remove("bg-white","border","border-slate-200");
+  }
+
+  // أسئلة الاختبار: حالات المادة
+  const matterQuestions = [
+    { id:"m1", q:"الماء مادة…", options:["صلبة","سائلة","غازية"], answer:1 },
+    { id:"m2", q:"الهواء مادة…", options:["صلبة","سائلة","غازية"], answer:2 },
+    { id:"m3", q:"الحجر مادة…", options:["صلبة","سائلة","غازية"], answer:0 },
+    { id:"m4", q:"المادة السائلة…", options:["شكل ثابت","تأخذ شكل الوعاء","تملأ المكان"], answer:1 }
+  ];
+
+  // أسئلة: طقس أم مناخ
+  const weatherQuestions = [
+    { id:"w1", q:"اليوم الجو ممطر.", options:["طقس","مناخ"], answer:0 },
+    { id:"w2", q:"في هذه المدينة أغلب الأيام حارة في الصيف.", options:["طقس","مناخ"], answer:1 },
+    { id:"w3", q:"الرياح قوية هذا الصباح.", options:["طقس","مناخ"], answer:0 },
+    { id:"w4", q:"هذا المكان بارد غالبًا في الشتاء.", options:["طقس","مناخ"], answer:1 }
+  ];
+
+  function renderQuiz(containerId, questions, keyName){
+    const box = $(containerId);
+    box.innerHTML = "";
+    questions.forEach((qq, idx)=>{
+      const wrap = document.createElement("div");
+      wrap.className = "rounded-2xl border border-slate-100 p-3";
+      wrap.innerHTML = `
+        <p class="font-extrabold text-slate-900">${idx+1}) ${qq.q}</p>
+        <div class="mt-2 flex flex-wrap gap-2">
+          ${qq.options.map((opt,i)=>{
+            const checked = (state.quiz[keyName]?.[qq.id] === i) ? "checked" : "";
+            return `
+              <label class="tap inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:bg-slate-100">
+                <input type="radio" name="${keyName}_${qq.id}" class="accent-violet-600" data-quiz="${keyName}" data-qid="${qq.id}" value="${i}" ${checked}>
+                <span class="font-bold">${opt}</span>
+              </label>
+            `;
+          }).join("")}
+        </div>
+      `;
+      box.appendChild(wrap);
+    });
+  }
+
+  function calcQuizScore(){
+    let s = 0;
+    // كل إجابة صحيحة = 2 نقاط (مجموع 16)
+    matterQuestions.forEach(q=>{
+      const v = state.quiz.matter?.[q.id];
+      if(v === q.answer) s += 2;
+    });
+    weatherQuestions.forEach(q=>{
+      const v = state.quiz.weather?.[q.id];
+      if(v === q.answer) s += 2;
+    });
+    state.scores.quizScore = s;
+    return s;
+  }
+
+  // نجوم التحفيز: 
+  // - كل تسجيل مكتمل = نجمة (حتى 5)
+  // - كل 8 نقاط من الاختبارات = نجمة إضافية
+  function calcStars(){
+    const doneCount = Object.values(state.done).filter(Boolean).length;
+    const quizScore = calcQuizScore();
+    const starsFromQuiz = Math.floor(quizScore / 8);
+    const stars = Math.min(10, doneCount + starsFromQuiz);
+    state.scores.stars = stars;
+
+    // شارات
+    state.scores.badges.reader = (quizScore >= 10) ? 1 : 0;
+    state.scores.badges.voice  = (doneCount >= 3) ? 1 : 0;
+    state.scores.badges.think  = (quizScore >= 14) ? 1 : 0;
+
+    return {doneCount, quizScore, stars};
+  }
+
+  function refreshUI(){
+    // تعبئة
+    $("studentName").value = state.studentName || "";
+    $("studentClass").value = state.studentClass || "";
+    $("dateISO").value = state.dateISO || todayISO();
+    $("parentNote").value = state.parentNote || "";
+
+    // 체크 إنجاز التسجيل
+    document.querySelectorAll(".done").forEach(ch=>{
+      const k = ch.getAttribute("data-done");
+      ch.checked = !!state.done[k];
+    });
+
+    const {doneCount, quizScore, stars} = calcStars();
+
+    // تقدم: حد أدنى 5 تسجيلات + 16 نقطة اختبار (إجمالي 6 عناصر معيارية)
+    // نحولها لنسبة مبسطة:
+    const max = 5 + 16;
+    const val = doneCount + Math.min(16, quizScore);
+    const pct = Math.round((val / max) * 100);
+
+    $("progressPct").textContent = pct + "%";
+    $("progressBar").style.width = pct + "%";
+    $("stars").textContent = stars;
+    $("stars2").textContent = stars;
+
+    $("badgeReader").textContent = state.scores.badges.reader;
+    $("badgeVoice").textContent  = state.scores.badges.voice;
+    $("badgeThink").textContent  = state.scores.badges.think;
+
+    $("doneCount").textContent = doneCount;
+    $("quizScore").textContent = quizScore;
+
+    // رسالة تحفيز
+    const name = $("studentName").value.trim() || "بطلتنا";
+    let msg = `🌟 ${name}… ابدئي بالتسجيل الأول!`;
+    if(doneCount >= 1) msg = `✨ ممتاز يا ${name}! استمري بالتسجيل والتكرار.`;
+    if(doneCount >= 3) msg = `🎤 صوتك رائع يا ${name}! باقي قليل وتفتح الشهادة.`;
+    if(doneCount === 5 && quizScore >= 12) msg = `🏆 تهانينا يا ${name}! أنجزتِ العلوم الناطقة بتميّز.`;
+
+    $("instantMsg").textContent = msg;
+
+    // ملخص ولي الأمر
+    const summary = (doneCount >= 3)
+      ? `✅ أنجزت الطالبة جزءًا كبيرًا. يُفضّل الاستماع لتسجيلين يوميًا وتشجيعها.`
+      : `🌿 نحتاج متابعة بسيطة: تسجيل واحد يوميًا + سؤالين شفهيًا.`;
+    $("parentSummary").textContent = summary;
+
+    // نص تحفيزي عام
+    const badges = state.scores.badges;
+    const bCount = badges.reader + badges.voice + badges.think;
+    const mot = (bCount >= 2)
+      ? "أداء قوي! استمري… أنتِ قريبة من الشهادة 🏆"
+      : "لا بأس… كل خطوة صغيرة تُصنع فرقًا 🌿";
+    $("motivationText").textContent = mot;
+
+    // قفل/فتح الشهادة
+    const canOpen = (doneCount >= 3 && stars >= 3);
+    $("certLock").classList.toggle("hidden", canOpen);
+    $("certArea").classList.toggle("hidden", !canOpen);
+
+    // تحديث نص الشهادة
+    $("certName").textContent = $("studentName").value.trim() || "—";
+    $("certDate").textContent = "التاريخ: " + ($("dateISO").value || todayISO());
+  }
+
+  // تسجيل الصوت (MediaRecorder)
+  const media = { stream:null, recorders:{}, blobs:{}, urls:{} };
+
+  async function ensureMic(){
+    if(media.stream) return media.stream;
+    media.stream = await navigator.mediaDevices.getUserMedia({ audio:true });
+    return media.stream;
+  }
+
+  function stopIfRecording(key){
+    const r = media.recorders[key];
+    if(r && r.state !== "inactive") r.stop();
+  }
+
+  async function startRecording(key){
+    try{
+      await ensureMic();
+      stopIfRecording(key);
+
+      const rec = new MediaRecorder(media.stream);
+      media.recorders[key] = rec;
+      const chunks = [];
+      rec.ondataavailable = (e)=> { if(e.data && e.data.size) chunks.push(e.data); };
+      rec.onstop = ()=>{
+        const blob = new Blob(chunks, {type:"audio/webm"});
+        media.blobs[key] = blob;
+        if(media.urls[key]) URL.revokeObjectURL(media.urls[key]);
+        media.urls[key] = URL.createObjectURL(blob);
+
+        const a = document.querySelector(`audio[data-audio="${key}"]`);
+        a.style.display = "block";
+        a.src = media.urls[key];
+
+        // تعزيز تلقائي: نجمة + تفعيل إنجاز
+        state.done[key] = true;
+        toast("تم حفظ تسجيلك ✅ أحسنتِ!");
+        save(true);
+      };
+
+      rec.start();
+      toast("يتم التسجيل الآن… 🎙️");
+    }catch(err){
+      alert("لم يتم السماح بالمايكروفون. فعّلي الإذن من المتصفح ثم أعيدي المحاولة.");
+    }
+  }
+
+  function stopRecording(key){
+    const rec = media.recorders[key];
+    if(rec && rec.state !== "inactive"){
+      rec.stop();
+    }else{
+      toast("لا يوجد تسجيل جارٍ");
+    }
+  }
+
+  function playRecording(key){
+    const a = document.querySelector(`audio[data-audio="${key}"]`);
+    if(a && a.src){
+      a.style.display = "block";
+      a.play();
+      // تعزيز للاستماع
+      toast("استمعي جيدًا… هل الصوت واضح؟ 👂");
+    } else {
+      toast("سجّلي أولاً ثم استمعي");
+    }
+  }
+
+  // سحب وإفلات (تدريب الجملة)
+  const sentenceCorrect = ["المادة","الصلبة","لها","شكل","ثابت"];
+  function makeWordChip(word){
+    const el = document.createElement("span");
+    el.textContent = word;
+    el.className = "tap px-3 py-2 rounded-xl bg-white border border-slate-200 font-extrabold cursor-move";
+    el.draggable = true;
+    el.addEventListener("dragstart", (e)=>{
+      e.dataTransfer.setData("text/plain", word);
+      e.dataTransfer.effectAllowed = "move";
+      el.classList.add("opacity-50");
+      setTimeout(()=>el.classList.remove("opacity-50"), 150);
+    });
+    return el;
+  }
+
+  function allowDrop(zone){
+    zone.addEventListener("dragover", (e)=>{ e.preventDefault(); });
+    zone.addEventListener("drop", (e)=>{
+      e.preventDefault();
+      const word = e.dataTransfer.getData("text/plain");
+      if(!word) return;
+      // انقل الكلمة: احذف من أي مكان موجود
+      document.querySelectorAll("[data-word]").forEach(x=>{
+        if(x.getAttribute("data-word") === word) x.remove();
+      });
+      const chip = makeDropChip(word);
+      zone.appendChild(chip);
+    });
+  }
+
+  function makeDropChip(word){
+    const el = document.createElement("span");
+    el.textContent = word;
+    el.setAttribute("data-word", word);
+    el.className = "tap px-3 py-2 rounded-xl bg-violet-50 border border-violet-200 font-extrabold cursor-pointer";
+    el.title = "اضغطي لإزالة الكلمة";
+    el.addEventListener("click", ()=>{
+      el.remove();
+    });
+    return el;
+  }
+
+  function resetSentence(){
+    const pool = $("sentencePool");
+    const target = $("sentenceTarget");
+    pool.innerHTML = "";
+    target.innerHTML = "";
+    // كلمات مختلطة
+    const shuffled = [...sentenceCorrect].sort(()=>Math.random()-0.5);
+    shuffled.forEach(w=> pool.appendChild(makeWordChip(w)));
+  }
+
+  function checkSentence(){
+    const words = [...$("sentenceTarget").querySelectorAll("[data-word]")].map(x=>x.getAttribute("data-word"));
+    const ok = words.join(" ") === sentenceCorrect.join(" ");
+    $("sentenceFeedback").textContent = ok ? "✅ ممتاز! جملة صحيحة." : "🌿 حاولي مرة أخرى: رتبي الكلمات بالترتيب الصحيح.";
+    $("sentenceFeedback").className = "mt-3 font-bold " + (ok ? "text-emerald-700" : "text-rose-700");
+    if(ok){ toast("نجمة لك ⭐"); }
+  }
+
+  // تحقق الاختبارات
+  function checkQuiz(questions, keyName, feedbackId){
+    let correct = 0;
+    questions.forEach(q=>{
+      const v = state.quiz[keyName]?.[q.id];
+      if(v === q.answer) correct++;
+    });
+    const score = correct * 2;
+    const fb = $(feedbackId);
+    fb.textContent = correct === questions.length
+      ? `✅ ممتاز! إجاباتك كلها صحيحة. (+${score} نقاط)`
+      : `✨ أحسنتِ! الصحيح ${correct} من ${questions.length}. (+${score} نقاط)`;
+    fb.className = "mt-3 font-bold " + (correct >= questions.length-1 ? "text-emerald-700" : "text-violet-700");
+
+    // تعزيز بالنجوم
+    if(correct >= questions.length-1) toast("تفكير علمي رائع ⭐");
+    save(true);
+  }
+
+  function resetQuiz(keyName, questions, feedbackId){
+    state.quiz[keyName] = {};
+    document.querySelectorAll(`input[data-quiz="${keyName}"]`).forEach(r=> r.checked = false);
+    const fb = $(feedbackId);
+    fb.textContent = "";
+    save(true);
+  }
+
+  // تقرير نصي جاهز
+  function exportReport(){
+    refreshUI();
+    const name = $("studentName").value.trim() || "—";
+    const cls = $("studentClass").value.trim() || "—";
+    const date = $("dateISO").value || todayISO();
+    const doneCount = Object.values(state.done).filter(Boolean).length;
+    const quizScore = state.scores.quizScore;
+    const stars = state.scores.stars;
+
+    const report =
+`تقرير (علومنا ناطقة) - أولى ابتدائي
+المدرسة: ابتدائية ثلاثة وثمانون للطفل المبكر والروضة الملحقة لها
+مدير المدرسة: أ. أمل عمر خلف الزايدي
+إعداد التصميم: ماجدة الزهراني
+
+اسم الطالبة: ${name}
+الشعبة: ${cls}
+التاريخ: ${date}
+
+الإنجازات:
+- التسجيلات المكتملة: ${doneCount}/5
+- نقاط الاختبارات: ${quizScore}
+- نجوم التحفيز: ${stars}
+
+ملاحظة ولي الأمر:
+${$("parentNote").value.trim() || "—"}
+`;
+    const blob = new Blob([report], {type:"text/plain;charset=utf-8"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `تقرير_علومنا_ناطقه_${name}.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast("تم تصدير التقرير ✅");
+  }
+
+  // تنزيل الشهادة PNG من SVG
+  function downloadCertPNG(){
+    refreshUI();
+    const svg = $("certSVG");
+    if(!svg) return;
+
+    const serializer = new XMLSerializer();
+    const svgStr = serializer.serializeToString(svg);
+
+    const img = new Image();
+    const svgBlob = new Blob([svgStr], {type:"image/svg+xml;charset=utf-8"});
+    const url = URL.createObjectURL(svgBlob);
+
+    img.onload = () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1200;
+      canvas.height = 800;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(img, 0, 0);
+      URL.revokeObjectURL(url);
+
+      canvas.toBlob((blob)=>{
+        const a = document.createElement("a");
+        const name = ($("studentName").value.trim() || "طالبة");
+        a.href = URL.createObjectURL(blob);
+        a.download = `شهادة_علومنا_ناطقه_${name}.png`;
+        a.click();
+        setTimeout(()=>URL.revokeObjectURL(a.href), 1500);
+        toast("تم تنزيل الشهادة ✅");
+      }, "image/png");
+    };
+    img.src = url;
+  }
+
+  // ربط الأحداث
+  load();
+  if(!state.dateISO) state.dateISO = todayISO();
+
+  // Render quizzes
+  renderQuiz("quizMatter", matterQuestions, "matter");
+  renderQuiz("quizWeather", weatherQuestions, "weather");
+
+  // Sentence drag/drop
+  allowDrop($("sentenceTarget"));
+  allowDrop($("sentencePool"));
+  resetSentence();
+
+  // Tabs
+  document.querySelectorAll(".tab").forEach(b=>{
+    b.addEventListener("click", ()=> setTab(b.getAttribute("data-tab")));
+  });
+
+  // حفظ تلقائي للحقول
+  ["studentName","studentClass","dateISO","parentNote"].forEach(id=>{
+    $(id).addEventListener("input", ()=> save(true));
+  });
+
+  // 체크 done
+  document.querySelectorAll(".done").forEach(ch=>{
+    ch.addEventListener("change", ()=>{
+      const k = ch.getAttribute("data-done");
+      state.done[k] = ch.checked;
+      save(true);
+      toast(ch.checked ? "أحسنتِ ✅" : "تم التعديل");
+    });
+  });
+
+  // اختيار إجابات
+  document.addEventListener("change", (e)=>{
+    const r = e.target;
+    if(r && r.matches('input[type="radio"][data-quiz]')){
+      const quiz = r.getAttribute("data-quiz");
+      const qid = r.getAttribute("data-qid");
+      const val = Number(r.value);
+      state.quiz[quiz] = state.quiz[quiz] || {};
+      state.quiz[quiz][qid] = val;
+      save(true);
+    }
+  });
+
+  // أزرار الاختبارات
+  $("btnCheckMatter").addEventListener("click", ()=> checkQuiz(matterQuestions, "matter", "matterFeedback"));
+  $("btnResetMatter").addEventListener("click", ()=> resetQuiz("matter", matterQuestions, "matterFeedback"));
+  $("btnCheckWeather").addEventListener("click", ()=> checkQuiz(weatherQuestions, "weather", "weatherFeedback"));
+  $("btnResetWeather").addEventListener("click", ()=> resetQuiz("weather", weatherQuestions, "weatherFeedback"));
+
+  // تدريب الجملة
+  $("btnCheckSentence").addEventListener("click", checkSentence);
+  $("btnResetSentence").addEventListener("click", ()=>{
+    resetSentence();
+    $("sentenceFeedback").textContent = "";
+  });
+
+  // أزرار التسجيل
+  document.querySelectorAll(".rec").forEach(btn=>{
+    btn.addEventListener("click", ()=> startRecording(btn.getAttribute("data-key")));
+  });
+  document.querySelectorAll(".stop").forEach(btn=>{
+    btn.addEventListener("click", ()=> stopRecording(btn.getAttribute("data-key")));
+  });
+  document.querySelectorAll(".play").forEach(btn=>{
+    btn.addEventListener("click", ()=> playRecording(btn.getAttribute("data-key")));
+  });
+
+  // شهادات
+  $("btnOpenCert").addEventListener("click", ()=>{
+    refreshUI();
+    setTab("cert");
+    const lockHidden = $("certLock").classList.contains("hidden");
+    if(!lockHidden) toast("كمّلي المهام لفتح الشهادة 🔒");
+    else toast("شهادة مفتوحة 🏆");
+  });
+  $("btnDownloadCert").addEventListener("click", downloadCertPNG);
+
+  // أزرار أعلى
+  $("btnSave").addEventListener("click", ()=> save(false));
+  $("btnExport").addEventListener("click", exportReport);
+  $("btnReset").addEventListener("click", ()=>{
+    if(confirm("متأكدة؟ سيتم حذف كل البيانات.")) resetAll();
+  });
+
+  // بدء
+  setTab("matter");
+  refreshUI();
+})();
+</script>
+</body>
+</html>
